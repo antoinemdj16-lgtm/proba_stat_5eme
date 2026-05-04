@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statistiques & Probabilités - 5ème</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #09090f;
+  --s1:      #0f1019;
+  --s2:      #141522;
+  --border:  #1f2138;
+  --txt:     #eceef8;
+  --muted:   #5c6180;
+  --soft:    #9095b8;
+
+  --lime:    #a8ff6e;
+  --lime-d:  rgba(168,255,110,0.08);
+  --lime-b:  rgba(168,255,110,0.18);
+  --sky:     #5eb8ff;
+  --sky-d:   rgba(94,184,255,0.08);
+  --sky-b:   rgba(94,184,255,0.2);
+  --amber:   #ffbe3d;
+  --amber-d: rgba(255,190,61,0.08);
+  --amber-b: rgba(255,190,61,0.2);
+  --rose:    #ff6b8a;
+  --rose-d:  rgba(255,107,138,0.08);
+  --rose-b:  rgba(255,107,138,0.2);
+  --violet:  #a07dff;
+  --violet-d:rgba(160,125,255,0.08);
+  --violet-b:rgba(160,125,255,0.2);
+  --teal:    #3fffd2;
+  --teal-d:  rgba(63,255,210,0.08);
+  --teal-b:  rgba(63,255,210,0.2);
+}
+
+body.light {
+  --bg:      #f5f6fa;
+  --s1:      #ffffff;
+  --s2:      #eef0f8;
+  --border:  #d0d4e8;
+  --txt:     #1a1b2e;
+  --muted:   #7a7fa8;
+  --soft:    #4a4f72;
+  --lime:    #4a9a00; --lime-d:rgba(74,154,0,0.08); --lime-b:rgba(74,154,0,0.22);
+  --sky:     #1a7fd4; --sky-d:rgba(26,127,212,0.08); --sky-b:rgba(26,127,212,0.22);
+  --amber:   #c47800; --amber-d:rgba(196,120,0,0.08); --amber-b:rgba(196,120,0,0.22);
+  --rose:    #c0184a; --rose-d:rgba(192,24,74,0.08); --rose-b:rgba(192,24,74,0.22);
+  --violet:  #6440cc; --violet-d:rgba(100,64,204,0.08); --violet-b:rgba(100,64,204,0.22);
+  --teal:    #007a5e; --teal-d:rgba(0,122,94,0.08); --teal-b:rgba(0,122,94,0.22);
+}
+
+body, body * { transition: background-color 0.3s ease, border-color 0.3s ease, color 0.25s ease; }
+
+.theme-toggle {
+  display:flex; align-items:center; justify-content:space-between;
+  margin:16px 20px 0; padding:8px 12px; border-radius:8px;
+  background:var(--s2); border:1px solid var(--border);
+  cursor:pointer; font-size:11px; font-weight:700;
+  color:var(--muted); letter-spacing:0.5px; text-transform:uppercase; user-select:none;
+}
+.theme-toggle:hover { border-color:var(--violet); color:var(--violet); }
+.toggle-track { width:34px; height:18px; border-radius:9px; background:var(--border); position:relative; flex-shrink:0; }
+.toggle-track.on { background:var(--violet); }
+.toggle-thumb { position:absolute; top:3px; left:3px; width:12px; height:12px; border-radius:50%; background:#fff; transition:transform 0.3s; }
+.toggle-track.on .toggle-thumb { transform:translateX(16px); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg); color:var(--txt);
+  font-family:'Plus Jakarta Sans', sans-serif; min-height:100vh;
+  background-image:
+    radial-gradient(ellipse 70% 40% at 85% 5%,  rgba(160,125,255,0.03) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 5%  95%,  rgba(255,190,61,0.03) 0%, transparent 60%);
+}
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  position:fixed; left:0; top:0; bottom:0; width:220px;
+  background:var(--s1); border-right:1px solid var(--border);
+  padding:28px 0; z-index:100; overflow-y:auto;
+}
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:var(--border); }
+.logo { padding:0 20px 22px; border-bottom:1px solid var(--border); margin-bottom:14px; }
+.logo-eyebrow { font-size:9px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--violet); margin-bottom:6px; }
+.logo-title { font-family:'Instrument Serif', serif; font-size:22px; color:var(--txt); line-height:1.15; }
+.logo-level { font-size:11px; color:var(--muted); margin-top:3px; }
+.nav-group { margin-bottom:6px; }
+.nav-label { font-size:8.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); padding:0 20px; margin-bottom:4px; display:block; }
+.nlink { display:flex; align-items:center; gap:9px; padding:7px 20px; font-size:12.5px; font-weight:500; color:var(--muted); text-decoration:none; transition:all 0.15s; border-left:2px solid transparent; }
+.nlink:hover, .nlink.on { color:var(--txt); border-left-color:var(--violet); background:rgba(160,125,255,0.04); }
+.nd { width:5px; height:5px; border-radius:50%; background:var(--border); flex-shrink:0; transition:background 0.15s; }
+.nlink:hover .nd, .nlink.on .nd { background:var(--violet); }
+
+/* ─── MAIN ─── */
+.main { margin-left:220px; }
+
+/* ─── HERO ─── */
+.hero {
+  padding:72px 60px 56px; border-bottom:1px solid var(--border);
+  position:relative; overflow:hidden;
+  background:linear-gradient(145deg, #0c090f 0%, var(--bg) 100%);
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, transparent 1px, transparent 64px, rgba(255,255,255,0.012) 65px),
+    repeating-linear-gradient(0deg,  rgba(255,255,255,0.012) 0px, transparent 1px, transparent 64px, rgba(255,255,255,0.012) 65px);
+  pointer-events:none;
+}
+.hero-eyebrow { display:inline-flex; align-items:center; gap:7px; background:var(--violet-d); border:1px solid var(--violet-b); color:var(--violet); font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:5px 12px; border-radius:6px; margin-bottom:22px; }
+.hero-eyebrow::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--violet); animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+.hero h1 { font-family:'Instrument Serif', serif; font-size:60px; line-height:1.0; color:var(--txt); margin-bottom:16px; position:relative; z-index:1; }
+.hero h1 em { color:var(--violet); font-style:italic; }
+.hero-desc { font-size:15.5px; color:var(--soft); max-width:520px; line-height:1.65; margin-bottom:30px; }
+.hero-desc strong { color:var(--txt); font-weight:600; }
+.obj-row { display:flex; gap:8px; flex-wrap:wrap; }
+.obj-chip { padding:6px 13px; border-radius:6px; background:var(--s2); border:1px solid var(--border); font-size:12px; font-weight:500; color:var(--soft); display:flex; align-items:center; gap:6px; }
+.hero-deco { position:absolute; right:56px; top:50%; transform:translateY(-50%); font-family:'Instrument Serif', serif; font-style:italic; font-size:140px; color:rgba(160,125,255,0.04); user-select:none; pointer-events:none; line-height:1; }
+
+/* ─── CONTENT ─── */
+.content { padding:52px 60px 100px; max-width:920px; }
+
+/* ─── SECTION ─── */
+.section { margin-bottom:60px; }
+.sec-hdr { display:flex; align-items:flex-start; gap:18px; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.sec-n { font-family:'DM Mono', monospace; font-size:11px; font-weight:500; color:var(--violet); background:var(--violet-d); border:1px solid var(--violet-b); padding:3px 8px; border-radius:5px; margin-top:5px; white-space:nowrap; }
+.sec-title { font-family:'Instrument Serif', serif; font-size:28px; color:var(--txt); line-height:1.15; }
+.sec-sub { font-size:12px; color:var(--muted); margin-top:3px; }
+p { font-size:15px; line-height:1.75; margin-bottom:10px; }
+
+/* ─── CARDS ─── */
+.card { border-radius:10px; padding:18px 22px; margin:14px 0; border:1px solid; }
+.card::before { display:block; font-size:8.5px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-bottom:10px; }
+.cdef  { background:var(--sky-d);    border-color:var(--sky-b);    } .cdef::before  { content:'DEFINITION'; color:var(--sky);    }
+.cmet  { background:var(--violet-d); border-color:var(--violet-b); } .cmet::before  { content:'METHODE';    color:var(--violet); }
+.cex   { background:var(--teal-d);   border-color:var(--teal-b);   } .cex::before   { content:'EXEMPLE';    color:var(--teal);   }
+.cwarn { background:var(--rose-d);   border-color:var(--rose-b);   } .cwarn::before { content:'ATTENTION';  color:var(--rose);   }
+.ctip  { background:var(--amber-d);  border-color:var(--amber-b);  } .ctip::before  { content:'ASTUCE';     color:var(--amber);  }
+.clife { background:var(--lime-d);   border-color:var(--lime-b);   } .clife::before { content:'VIE REELLE'; color:var(--lime);   }
+.chist { background:rgba(255,190,61,0.06); border-color:var(--amber-b); } .chist::before { content:'LE SAVIEZ-VOUS'; color:var(--amber); }
+
+/* ─── FORMULA BOX ─── */
+.fbox { display:flex; gap:16px; margin:16px 0; flex-wrap:wrap; }
+.fcard { flex:1; min-width:180px; background:var(--s2); border:1px solid var(--border); border-radius:10px; padding:18px 20px; text-align:center; transition:border-color 0.2s; }
+.fcard:hover { border-color:var(--violet); }
+.fcard-title { font-size:9px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+.fcard-formula { font-family:'DM Mono'; font-size:14px; color:var(--violet); font-weight:500; margin-top:8px; }
+.fcard-formula2 { font-family:'DM Mono'; font-size:13px; color:var(--teal); font-weight:500; margin-top:4px; }
+
+/* ─── STEPS ─── */
+.steps { background:var(--s2); border:1px solid var(--border); border-radius:9px; padding:16px 20px; margin:12px 0; font-family:'DM Mono', monospace; font-size:13.5px; }
+.sr { display:grid; grid-template-columns:150px 1fr; gap:12px; padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.04); align-items:baseline; }
+.sr:last-child { border-bottom:none; }
+.slbl { color:var(--muted); font-size:10.5px; padding-top:2px; }
+.seq .h { color:var(--violet); font-weight:500; }
+.seq .ok { color:var(--teal); }
+
+/* ─── TABLE STATS ─── */
+.stat-table { border-collapse:collapse; width:100%; border-radius:10px; overflow:hidden; margin:14px 0; font-size:13px; }
+.stat-table th { background:var(--s2); border:1px solid var(--border); padding:9px 14px; text-align:center; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+.stat-table td { border:1px solid var(--border); padding:9px 14px; text-align:center; background:var(--s1); color:var(--txt); }
+.stat-table td.hi  { color:var(--teal);   font-weight:700; background:var(--teal-d); }
+.stat-table td.hi2 { color:var(--violet); font-weight:700; background:var(--violet-d); }
+.stat-table td.hi3 { color:var(--amber);  font-weight:700; background:var(--amber-d); }
+.stat-table tr.total td { background:var(--s2); font-weight:700; color:var(--txt); }
+
+/* ─── EXERCISE ─── */
+.exblk { background:var(--s1); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin:18px 0; }
+.exhdr { display:flex; align-items:center; justify-content:space-between; padding:13px 22px; border-bottom:1px solid var(--border); background:var(--s2); }
+.extitle { font-size:14px; font-weight:700; color:var(--txt); }
+.badge { font-size:9px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:3px 9px; border-radius:5px; }
+.beasy { background:var(--teal-d); color:var(--teal); border:1px solid var(--teal-b); }
+.bmid  { background:var(--amber-d); color:var(--amber); border:1px solid var(--amber-b); }
+.bhard { background:var(--rose-d);  color:var(--rose);  border:1px solid var(--rose-b); }
+.exbody { padding:18px 22px; }
+.exol { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.exol li { display:flex; align-items:baseline; gap:12px; padding:9px 13px; background:var(--s2); border-radius:7px; font-size:14px; }
+.exnum { font-family:'DM Mono'; font-size:11px; font-weight:500; color:var(--violet); min-width:20px; }
+
+/* ─── CORRECTION ─── */
+.corrBtn { display:inline-flex; align-items:center; gap:6px; margin-top:12px; padding:7px 14px; border-radius:7px; background:transparent; border:1px solid var(--border); color:var(--muted); font-family:'Plus Jakarta Sans'; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; cursor:pointer; transition:all 0.2s; }
+.corrBtn:hover { border-color:var(--violet); color:var(--violet); }
+.corrPanel { display:none; margin-top:12px; padding:14px 18px; background:var(--violet-d); border:1px solid var(--violet-b); border-radius:8px; font-family:'DM Mono'; font-size:13px; line-height:2; }
+.corrPanel.on { display:block; animation:fu 0.2s ease; }
+@keyframes fu { from{opacity:0;transform:translateY(-5px)} to{opacity:1;transform:translateY(0)} }
+.cl2 { display:flex; gap:14px; align-items:baseline; padding:2px 0; }
+.cn2 { color:var(--violet); font-weight:500; min-width:100px; }
+.ce  { color:var(--txt); }
+
+/* ─── CHECKLIST ─── */
+.cl { list-style:none; display:flex; flex-direction:column; gap:8px; margin:10px 0; }
+.cl li { display:flex; align-items:flex-start; gap:11px; font-size:14.5px; }
+.cn { width:22px; height:22px; border-radius:5px; background:var(--violet-d); border:1px solid var(--violet-b); display:flex; align-items:center; justify-content:center; font-size:10px; color:var(--violet); flex-shrink:0; margin-top:2px; font-family:'DM Mono'; font-weight:500; }
+.al { list-style:none; display:flex; flex-direction:column; gap:7px; margin:10px 0; }
+.al li { display:flex; gap:10px; font-size:14.5px; line-height:1.6; }
+.al li::before { content:'→'; color:var(--amber); font-family:'DM Mono'; flex-shrink:0; margin-top:1px; }
+
+/* ─── PROBA BALLS ─── */
+.balls-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:14px 0; }
+.ball { width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; font-family:'DM Mono'; border:2px solid; flex-shrink:0; }
+.ball-g { background:rgba(63,255,210,0.18); border-color:var(--teal); color:var(--teal); }
+.ball-y { background:rgba(255,190,61,0.18); border-color:var(--amber); color:var(--amber); }
+.ball-r { background:rgba(255,107,138,0.18); border-color:var(--rose); color:var(--rose); }
+.ball-b { background:rgba(94,184,255,0.18); border-color:var(--sky); color:var(--sky); }
+
+/* ─── FRACTION BOX ─── */
+.frac { display:inline-flex; flex-direction:column; align-items:center; gap:0; font-family:'DM Mono'; font-size:15px; vertical-align:middle; margin:0 4px; }
+.frac-num { border-bottom:1.5px solid currentColor; padding-bottom:2px; line-height:1.2; }
+.frac-den { padding-top:2px; line-height:1.2; }
+
+/* ─── PROB BAR ─── */
+.prob-bar { height:22px; border-radius:6px; background:var(--s2); border:1px solid var(--border); overflow:hidden; margin:6px 0; position:relative; }
+.prob-fill { height:100%; border-radius:6px; transition:width 1s ease; display:flex; align-items:center; justify-content:flex-end; padding-right:8px; font-size:10px; font-weight:700; font-family:'DM Mono'; color:var(--bg); }
+
+/* ─── QUIZ ─── */
+.qblk { background:var(--s2); border:1px solid var(--border); border-radius:9px; padding:16px 20px; margin-bottom:12px; }
+.qtext { font-size:14px; margin-bottom:12px; font-weight:500; line-height:1.5; }
+.qeq { font-family:'DM Mono'; color:var(--sky); font-size:14px; }
+.qopts { display:flex; gap:8px; flex-wrap:wrap; }
+.qopt { padding:7px 16px; border-radius:7px; background:var(--s1); border:1px solid var(--border); color:var(--txt); font-family:'DM Mono'; font-size:13px; cursor:pointer; transition:all 0.15s; }
+.qopt:hover { border-color:var(--violet); color:var(--violet); }
+.qopt.sel  { border-color:var(--violet); background:var(--violet-d); color:var(--violet); }
+.qopt.good { border-color:var(--teal);   background:var(--teal-d);   color:var(--teal); }
+.qopt.bad  { border-color:var(--rose);   background:var(--rose-d);   color:var(--rose); }
+.qopt:disabled { cursor:not-allowed; }
+.qsubmit { display:inline-flex; align-items:center; gap:8px; margin-top:16px; padding:11px 28px; border-radius:8px; background:var(--violet); border:none; color:#fff; font-family:'Plus Jakarta Sans'; font-size:14px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; cursor:pointer; transition:opacity 0.2s; }
+.qsubmit:hover { opacity:0.88; }
+.qsubmit:disabled { opacity:0.35; cursor:not-allowed; }
+.qresult { display:none; margin-top:16px; padding:22px; border-radius:10px; text-align:center; }
+.qresult.on { display:block; animation:fu 0.3s ease; }
+.rscore { font-family:'Instrument Serif'; font-size:60px; line-height:1; margin-bottom:8px; }
+.rbar { height:5px; border-radius:3px; background:var(--border); margin:14px 0; overflow:hidden; }
+.rbarfill { height:100%; border-radius:3px; transition:width 0.8s ease; }
+.rmsg { font-size:14px; color:var(--soft); }
+
+/* ─── RAND TRAINING ─── */
+.rand-box { background:var(--s2); border:1px solid var(--border); border-radius:10px; padding:22px; margin:14px 0; }
+.rand-display { font-family:'DM Mono'; font-size:15px; color:var(--txt); text-align:center; padding:18px; background:var(--s1); border-radius:8px; margin-bottom:14px; min-height:60px; display:flex; align-items:center; justify-content:center; }
+.rand-btns { display:flex; gap:10px; flex-wrap:wrap; }
+.rand-btn { padding:8px 18px; border-radius:7px; border:1px solid var(--border); background:transparent; color:var(--muted); font-family:'Plus Jakarta Sans'; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; cursor:pointer; transition:all 0.2s; }
+.rand-btn:hover { border-color:var(--violet); color:var(--violet); }
+.rand-corr { display:none; margin-top:12px; padding:14px 18px; background:var(--violet-d); border:1px solid var(--violet-b); border-radius:8px; font-family:'DM Mono'; font-size:13px; line-height:2; }
+.rand-corr.on { display:block; animation:fu 0.2s ease; }
+
+/* ─── FEEDBACK ─── */
+.note-chip { display:inline-block; padding:7px 14px; border-radius:7px; border:1px solid var(--border); background:var(--s2); color:var(--soft); font-size:13px; font-weight:600; cursor:pointer; transition:all 0.15s; }
+.fb-textarea { width:100%; background:var(--s2); border:1px solid var(--border); border-radius:8px; padding:12px 16px; color:var(--txt); font-family:'Plus Jakarta Sans'; font-size:14px; resize:vertical; margin-top:10px; }
+.fb-textarea:focus { outline:none; border-color:var(--violet); }
+.fb-submit { margin-top:10px; padding:10px 24px; border-radius:8px; background:var(--violet); border:none; color:#fff; font-family:'Plus Jakarta Sans'; font-size:13px; font-weight:800; text-transform:uppercase; cursor:pointer; transition:opacity 0.2s; }
+.fb-submit:hover { opacity:0.85; }
+
+/* ─── MISC ─── */
+.divider { height:1px; background:var(--border); margin:52px 0; }
+strong { font-weight:700; }
+.mono { font-family:'DM Mono'; font-size:13px; }
+
+@media (max-width:768px) {
+  .sidebar { display:none; }
+  .main { margin-left:0; }
+  .hero { padding:40px 24px 36px; }
+  .hero h1 { font-size:40px; }
+  .hero-deco { display:none; }
+  .content { padding:28px 20px 60px; }
+  .fbox { flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<nav class="sidebar" role="navigation" aria-label="Navigation du cours">
+  <div class="logo">
+    <div class="logo-eyebrow">Mathématiques · 5ème</div>
+    <div class="logo-title">Stats &<br>Probabilités</div>
+    <div class="logo-level">Cours complet + exercices</div>
+  </div>
+  <div class="nav-group">
+    <span class="nav-label">Le cours</span>
+    <a class="nlink on" href="#s1"><span class="nd"></span>Effectifs & fréquences</a>
+    <a class="nlink" href="#s2"><span class="nd"></span>Moyenne</a>
+    <a class="nlink" href="#s3"><span class="nd"></span>Diagrammes</a>
+    <a class="nlink" href="#s4"><span class="nd"></span>Expérience aléatoire</a>
+    <a class="nlink" href="#s5"><span class="nd"></span>Probabilités</a>
+  </div>
+  <div class="nav-group" style="margin-top:10px;">
+    <span class="nav-label">Pratique</span>
+    <a class="nlink" href="#s6"><span class="nd"></span>Exercices</a>
+    <a class="nlink" href="#s7"><span class="nd"></span>Entraînement</a>
+    <a class="nlink" href="#s8"><span class="nd"></span>Quiz final</a>
+    <a class="nlink" href="#s9"><span class="nd"></span>Synthèse</a>
+    <a class="nlink" href="#sfeedback" style="color:var(--amber);"><span class="nd" style="background:var(--amber-d);border:1px solid var(--amber-b);"></span>Votre avis</a>
+  </div>
+  <div class="theme-toggle" onclick="toggleTheme()" title="Basculer mode jour / nuit">
+    <span id="themeLabel">☀️ Mode jour</span>
+    <div class="toggle-track" id="toggleTrack"><div class="toggle-thumb"></div></div>
+  </div>
+</nav>
+
+<div class="main">
+  <div class="hero">
+    <div class="hero-deco">p = n/N</div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:var(--amber);margin-bottom:10px;display:flex;align-items:center;gap:8px;">
+      <span style="background:var(--amber-d);border:1px solid var(--amber-b);padding:4px 12px;border-radius:6px;">📊 Cours complet · 5ème</span>
+    </div>
+    <div class="hero-eyebrow">Programme officiel 5ème</div>
+    <h1>Statistiques<br>&amp; <em>Probabilités</em></h1>
+    <p class="hero-desc">Des effectifs aux fréquences, de la moyenne aux diagrammes — et la découverte fascinante du <strong>hasard et des probabilités</strong>.</p>
+    <div class="obj-row">
+      <div class="obj-chip">📋 Lire un tableau de données</div>
+      <div class="obj-chip">🔢 Calculer une fréquence</div>
+      <div class="obj-chip">📈 Construire un diagramme</div>
+      <div class="obj-chip">🎲 Calculer une probabilité</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══════════════════════════════════════════════
+         S1 : EFFECTIFS & FRÉQUENCES
+    ══════════════════════════════════════════════ -->
+    <div class="section" id="s1">
+      <div class="sec-hdr">
+        <div class="sec-n">01</div>
+        <div>
+          <div class="sec-title">Effectifs & Fréquences</div>
+          <div class="sec-sub">Lire, construire et comparer des tableaux</div>
+        </div>
+      </div>
+
+      <div class="card cdef">
+        <p>L'<strong>effectif</strong> d'une valeur est le <strong>nombre de fois</strong> qu'elle apparaît dans la série. La <strong>somme de tous les effectifs</strong> est appelée l'<strong>effectif total</strong>.</p>
+        <p style="margin-top:6px;">La <strong>fréquence</strong> exprime la part de chaque valeur par rapport au total, <strong>en pourcentage</strong> :</p>
+        <div style="text-align:center;margin:14px 0;font-family:'DM Mono';font-size:15px;">
+          <span style="color:var(--sky);">Fréquence (%) =</span>
+          <span style="display:inline-flex;flex-direction:column;align-items:center;margin:0 8px;vertical-align:middle;font-size:14px;">
+            <span style="border-bottom:1.5px solid var(--violet);padding-bottom:2px;color:var(--violet);">Effectif</span>
+            <span style="padding-top:2px;color:var(--teal);">Effectif total</span>
+          </span>
+          <span style="color:var(--sky);">× 100</span>
+        </div>
+      </div>
+
+      <div class="card cex">
+        <p style="margin-bottom:12px;"><strong>Exemple :</strong> On demande aux élèves d'une classe de 5ᵉ (27 élèves) combien de fois ils utilisent Internet par semaine pour leurs études.</p>
+        <div style="overflow-x:auto;">
+          <table class="stat-table">
+            <thead><tr><th>Usages d'Internet</th><th>Effectif</th><th>Fréquence (%)</th></tr></thead>
+            <tbody>
+              <tr><td>Plusieurs fois par jour</td><td>4</td><td class="hi">15 %</td></tr>
+              <tr><td>Environ une fois par jour</td><td>9</td><td class="hi">33 %</td></tr>
+              <tr><td>2 à 5 fois par semaine</td><td>6</td><td class="hi">22 %</td></tr>
+              <tr><td>Environ une fois par semaine</td><td>4</td><td class="hi">15 %</td></tr>
+              <tr><td>Une à trois fois par mois</td><td>3</td><td class="hi">11 %</td></tr>
+              <tr><td>Moins souvent</td><td>1</td><td class="hi">4 %</td></tr>
+              <tr class="total"><td>TOTAL</td><td>27</td><td>100 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="steps" style="margin-top:14px;">
+          <div class="sr"><div class="slbl">Calcul type</div><div class="seq">"Plusieurs fois par jour" : 4 élèves sur 27</div></div>
+          <div class="sr"><div class="slbl">Fréquence</div><div class="seq"><span class="h">4 ÷ 27 × 100 ≈ 14,8</span> → <span class="ok">15 %</span></div></div>
+        </div>
+      </div>
+
+      <div class="card ctip">
+        <p><strong>Pourquoi utiliser les fréquences ?</strong> Quand deux groupes n'ont pas le même effectif total, on ne peut pas comparer directement les effectifs. Les fréquences permettent de <strong>comparer des proportions</strong> quelle que soit la taille du groupe.</p>
+      </div>
+
+      <div class="card clife">
+        <p>Dans l'enquête nationale sur 1 253 jeunes, 44 % utilisent Internet plusieurs fois par jour pour leurs études, contre seulement 15 % dans la classe. Les fréquences permettent cette comparaison malgré des effectifs totaux très différents.</p>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ══════════════════════════════════════════════
+         S2 : MOYENNE
+    ══════════════════════════════════════════════ -->
+    <div class="section" id="s2">
+      <div class="sec-hdr">
+        <div class="sec-n">02</div>
+        <div>
+          <div class="sec-title">La Moyenne</div>
+          <div class="sec-sub">Moyenne simple et moyenne pondérée</div>
+        </div>
+      </div>
+
+      <!-- Moyenne simple -->
+      <p style="margin-bottom:6px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">1 — Moyenne simple</p>
+
+      <div class="card cdef">
+        <p>La <strong>moyenne simple</strong> s'utilise quand chaque valeur n'apparaît <strong>qu'une seule fois</strong>. On additionne toutes les valeurs et on divise par le nombre de valeurs.</p>
+        <div style="text-align:center;margin:10px 0;font-family:'DM Mono';font-size:14px;">
+          <span style="color:var(--violet);">Moyenne =</span>
+          <span style="display:inline-flex;flex-direction:column;align-items:center;margin:0 8px;vertical-align:middle;">
+            <span style="border-bottom:1.5px solid var(--violet);padding-bottom:2px;color:var(--sky);">somme de toutes les valeurs</span>
+            <span style="padding-top:2px;color:var(--teal);">nombre de valeurs</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="card cex">
+        <p style="margin-bottom:10px;"><strong>Exemple :</strong> Un sondage recense le nombre de participants chaque jour de la semaine :</p>
+        <p class="mono" style="text-align:center;margin:10px 0;color:var(--soft);">240 — 352 — 500 — 408 — 330 — 285 — 250</p>
+        <div class="steps">
+          <div class="sr"><div class="slbl">Somme</div><div class="seq"><span class="h">240+352+500+408+330+285+250 = 2 365</span></div></div>
+          <div class="sr"><div class="slbl">Nb de valeurs</div><div class="seq">7 jours</div></div>
+          <div class="sr"><div class="slbl">Moyenne</div><div class="seq"><span class="h">2 365 ÷ 7 ≈</span> <span class="ok">338 participants/jour</span></div></div>
+        </div>
+      </div>
+
+      <!-- Moyenne pondérée -->
+      <p style="margin-bottom:6px;margin-top:22px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">2 — Moyenne pondérée</p>
+
+      <div class="card cdef">
+        <p>La <strong>moyenne pondérée</strong> s'utilise quand les valeurs apparaissent <strong>plusieurs fois</strong> (tableau d'effectifs). On multiplie chaque valeur par son effectif, on additionne, puis on divise par l'effectif total.</p>
+        <div style="text-align:center;margin:10px 0;font-family:'DM Mono';font-size:13px;">
+          <span style="color:var(--violet);">Moyenne =</span>
+          <span style="display:inline-flex;flex-direction:column;align-items:center;margin:0 8px;vertical-align:middle;">
+            <span style="border-bottom:1.5px solid var(--violet);padding-bottom:2px;color:var(--sky);">(v₁ × n₁) + (v₂ × n₂) + …</span>
+            <span style="padding-top:2px;color:var(--teal);">n₁ + n₂ + …</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="card cex">
+        <p style="margin-bottom:12px;"><strong>Exemple :</strong> Enquête sur le nombre de livres lus par mois par des élèves de 5ᵉ.</p>
+        <div style="overflow-x:auto;">
+          <table class="stat-table" style="margin-bottom:14px;">
+            <thead><tr><th>Livres lus</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr><td>Effectif</td><td>0</td><td>12</td><td>8</td><td>3</td><td>2</td><td class="hi3">25</td></tr>
+              <tr><td style="color:var(--violet);font-size:12px;">val × eff</td><td class="hi">0×0=0</td><td class="hi">1×12=12</td><td class="hi">2×8=16</td><td class="hi">3×3=9</td><td class="hi">4×2=8</td><td class="hi">45</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="steps">
+          <div class="sr"><div class="slbl">Somme pondérée</div><div class="seq"><span class="h">0 + 12 + 16 + 9 + 8 = 45</span></div></div>
+          <div class="sr"><div class="slbl">Effectif total</div><div class="seq">0 + 12 + 8 + 3 + 2 = 25</div></div>
+          <div class="sr"><div class="slbl">Moyenne</div><div class="seq"><span class="h">45 ÷ 25 =</span> <span class="ok">1,8 livre/mois</span></div></div>
+        </div>
+      </div>
+
+      <div class="card cwarn">
+        <p><strong>Erreur fréquente :</strong> ne pas multiplier chaque valeur par son effectif. Si 8 élèves ont lu 2 livres, la contribution est <strong>2 × 8 = 16</strong>, pas simplement 2.</p>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ══════════════════════════════════════════════
+         S3 : DIAGRAMMES
+    ══════════════════════════════════════════════ -->
+    <div class="section" id="s3">
+      <div class="sec-hdr">
+        <div class="sec-n">03</div>
+        <div>
+          <div class="sec-title">Représentations graphiques</div>
+          <div class="sec-sub">Diagramme en bâtons et diagramme circulaire</div>
+        </div>
+      </div>
+
+      <!-- Bâtons -->
+      <p style="margin-bottom:6px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">1 — Diagramme en bâtons</p>
+
+      <div class="card cdef">
+        <p>Le <strong>diagramme en bâtons</strong> représente des données à l'aide de barres verticales. La <strong>hauteur de chaque barre</strong> correspond à l'effectif (ou la fréquence) de la valeur.</p>
+        <p style="margin-top:4px;font-size:13px;color:var(--muted);">Utilisé pour des données <strong>numériques discrètes</strong> ou des catégories.</p>
+      </div>
+
+      <!-- SVG diagramme en bâtons groupes sanguins -->
+      <div style="background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:14px 0;">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;font-family:'DM Mono';">Groupes sanguins des élèves d'une classe (28 élèves)</p>
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:400px;display:block;margin:0 auto;">
+          <!-- grille -->
+          <line x1="50" y1="10" x2="50" y2="160" stroke="var(--border)" stroke-width="1"/>
+          <line x1="50" y1="160" x2="390" y2="160" stroke="var(--border)" stroke-width="1"/>
+          <!-- lignes horizontales -->
+          <line x1="48" y1="50" x2="390" y2="50" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4,4"/>
+          <line x1="48" y1="90" x2="390" y2="90" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4,4"/>
+          <line x1="48" y1="130" x2="390" y2="130" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4,4"/>
+          <!-- labels Y -->
+          <text x="44" y="163" text-anchor="end" style="font-family:'DM Mono';font-size:9px;fill:var(--muted);">0</text>
+          <text x="44" y="133" text-anchor="end" style="font-family:'DM Mono';font-size:9px;fill:var(--muted);">3</text>
+          <text x="44" y="93" text-anchor="end" style="font-family:'DM Mono';font-size:9px;fill:var(--muted);">7</text>
+          <text x="44" y="53" text-anchor="end" style="font-family:'DM Mono';font-size:9px;fill:var(--muted);">10</text>
+          <!-- barres : O=13 A=10 B=4 AB=1 -->
+          <!-- max = 13, hauteur max = 150px, 1 unité = 150/13 ≈ 11.54 px -->
+          <rect x="70"  y="10" width="50" height="150" rx="4" fill="rgba(63,255,210,0.25)" stroke="var(--teal)" stroke-width="1.5"/>
+          <rect x="170" y="45" width="50" height="115" rx="4" fill="rgba(160,125,255,0.25)" stroke="var(--violet)" stroke-width="1.5"/>
+          <rect x="270" y="114" width="50" height="46"  rx="4" fill="rgba(255,190,61,0.25)"  stroke="var(--amber)" stroke-width="1.5"/>
+          <rect x="340" y="149" width="40" height="11"  rx="4" fill="rgba(255,107,138,0.25)" stroke="var(--rose)" stroke-width="1.5"/>
+          <!-- valeurs au-dessus -->
+          <text x="95"  y="6"  text-anchor="middle" style="font-family:'DM Mono';font-size:10px;fill:var(--teal);font-weight:700;">13</text>
+          <text x="195" y="41" text-anchor="middle" style="font-family:'DM Mono';font-size:10px;fill:var(--violet);font-weight:700;">10</text>
+          <text x="295" y="110" text-anchor="middle" style="font-family:'DM Mono';font-size:10px;fill:var(--amber);font-weight:700;">4</text>
+          <text x="360" y="145" text-anchor="middle" style="font-family:'DM Mono';font-size:10px;fill:var(--rose);font-weight:700;">1</text>
+          <!-- labels X -->
+          <text x="95"  y="175" text-anchor="middle" style="font-family:'DM Mono';font-size:11px;fill:var(--teal);">O</text>
+          <text x="195" y="175" text-anchor="middle" style="font-family:'DM Mono';font-size:11px;fill:var(--violet);">A</text>
+          <text x="295" y="175" text-anchor="middle" style="font-family:'DM Mono';font-size:11px;fill:var(--amber);">B</text>
+          <text x="360" y="175" text-anchor="middle" style="font-family:'DM Mono';font-size:11px;fill:var(--rose);">AB</text>
+          <!-- label axe -->
+          <text x="220" y="195" text-anchor="middle" style="font-family:'DM Mono';font-size:9px;fill:var(--muted);">Groupe sanguin</text>
+          <text x="14" y="85" text-anchor="middle" style="font-family:'DM Mono';font-size:9px;fill:var(--muted);" transform="rotate(-90,14,85)">Effectif</text>
+        </svg>
+      </div>
+
+      <div class="card cmet">
+        <p style="margin-bottom:8px;"><strong>Méthode — Construire un diagramme en bâtons :</strong></p>
+        <ul class="cl">
+          <li><span class="cn">1</span><span>Tracer deux axes (horizontal : valeurs ou catégories ; vertical : effectifs).</span></li>
+          <li><span class="cn">2</span><span>Choisir une <strong>échelle régulière</strong> pour l'axe vertical.</span></li>
+          <li><span class="cn">3</span><span>Tracer des barres de même largeur, dont la hauteur correspond à chaque effectif.</span></li>
+          <li><span class="cn">4</span><span>Nommer les axes et donner un <strong>titre</strong> au diagramme.</span></li>
+        </ul>
+      </div>
+
+      <!-- Circulaire -->
+      <p style="margin-bottom:6px;margin-top:22px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">2 — Diagramme circulaire (camembert)</p>
+
+      <div class="card cdef">
+        <p>Le <strong>diagramme circulaire</strong> représente les données par des <strong>secteurs angulaires</strong>. Chaque secteur est proportionnel à la fréquence. Le disque entier représente 100 % soit <strong>360°</strong>.</p>
+        <div style="text-align:center;margin:10px 0;font-family:'DM Mono';font-size:13px;">
+          <span style="color:var(--violet);">Angle du secteur =</span>
+          <span style="display:inline-flex;flex-direction:column;align-items:center;margin:0 8px;vertical-align:middle;">
+            <span style="border-bottom:1.5px solid var(--violet);padding-bottom:2px;color:var(--sky);">Effectif</span>
+            <span style="padding-top:2px;color:var(--teal);">Effectif total</span>
+          </span>
+          <span style="color:var(--violet);">× 360°</span>
+        </div>
+      </div>
+
+      <!-- SVG camembert -->
+      <div style="background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:14px 0;display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+        <svg viewBox="0 0 200 200" style="width:180px;flex-shrink:0;">
+          <!-- O=13 → 167°, A=10 → 129°, B=4 → 51°, AB=1 → 13° -->
+          <!-- cx=100, cy=100, r=90 -->
+          <!-- O : 0° → 167° -->
+          <path d="M100,100 L190,100 A90,90 0 1,1 62.8,186.7 Z" fill="rgba(63,255,210,0.3)" stroke="var(--teal)" stroke-width="1.5"/>
+          <!-- A : 167° → 296° (129°) -->
+          <path d="M100,100 L62.8,186.7 A90,90 0 0,1 143.7,15.6 Z" fill="rgba(160,125,255,0.3)" stroke="var(--violet)" stroke-width="1.5"/>
+          <!-- B : 296° → 347° (51°) -->
+          <path d="M100,100 L143.7,15.6 A90,90 0 0,1 182.1,76.1 Z" fill="rgba(255,190,61,0.3)" stroke="var(--amber)" stroke-width="1.5"/>
+          <!-- AB : 347° → 360° (13°) -->
+          <path d="M100,100 L182.1,76.1 A90,90 0 0,1 190,100 Z" fill="rgba(255,107,138,0.3)" stroke="var(--rose)" stroke-width="1.5"/>
+          <!-- labels -->
+          <text x="80" y="120" style="font-family:'DM Mono';font-size:10px;fill:var(--teal);font-weight:700;">13</text>
+          <text x="82" y="158" style="font-family:'DM Mono';font-size:10px;fill:var(--violet);font-weight:700;">10</text>
+          <text x="148" y="55" style="font-family:'DM Mono';font-size:10px;fill:var(--amber);font-weight:700;">4</text>
+          <text x="168" y="90" style="font-family:'DM Mono';font-size:10px;fill:var(--rose);font-weight:700;">1</text>
+        </svg>
+        <div style="flex:1;min-width:150px;">
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px;font-family:'DM Mono';">Groupe sanguin des 28 élèves</p>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;"><span style="width:12px;height:12px;border-radius:3px;background:rgba(63,255,210,0.3);border:1px solid var(--teal);display:inline-block;flex-shrink:0;"></span><span>O — 13 élèves — <strong style="color:var(--teal);">167°</strong></span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;"><span style="width:12px;height:12px;border-radius:3px;background:rgba(160,125,255,0.3);border:1px solid var(--violet);display:inline-block;flex-shrink:0;"></span><span>A — 10 élèves — <strong style="color:var(--violet);">129°</strong></span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;"><span style="width:12px;height:12px;border-radius:3px;background:rgba(255,190,61,0.3);border:1px solid var(--amber);display:inline-block;flex-shrink:0;"></span><span>B — 4 élèves — <strong style="color:var(--amber);">51°</strong></span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;"><span style="width:12px;height:12px;border-radius:3px;background:rgba(255,107,138,0.3);border:1px solid var(--rose);display:inline-block;flex-shrink:0;"></span><span>AB — 1 élève — <strong style="color:var(--rose);">13°</strong></span></div>
+          </div>
+          <p style="margin-top:10px;font-size:11px;color:var(--muted);font-family:'DM Mono';">Coeff. de proportionnalité :<br>360 ÷ 28 ≈ <span style="color:var(--amber);">12,86</span></p>
+        </div>
+      </div>
+
+      <div class="card ctip">
+        <p><strong>Astuce :</strong> Vérifie toujours que la <strong>somme des angles = 360°</strong>. Ici : 167 + 129 + 51 + 13 = 360°. ✓ Si ce n'est pas le cas, une erreur s'est glissée dans les calculs (souvent un arrondi).</p>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ══════════════════════════════════════════════
+         S4 : EXPÉRIENCE ALÉATOIRE
+    ══════════════════════════════════════════════ -->
+    <div class="section" id="s4">
+      <div class="sec-hdr">
+        <div class="sec-n">04</div>
+        <div>
+          <div class="sec-title">Expérience aléatoire</div>
+          <div class="sec-sub">Hasard, issues, événements</div>
+        </div>
+      </div>
+
+      <div class="card cdef">
+        <p>Une <strong>expérience aléatoire</strong> est une expérience dont le résultat n'est <strong>pas prévisible à l'avance</strong>, même si on connaît tous les résultats possibles.</p>
+        <ul class="al" style="margin-top:10px;">
+          <li>Lancer un dé → résultat inconnu, mais on sait que c'est entre 1 et 6.</li>
+          <li>Tirer une carte d'un jeu → résultat inconnu, mais on connaît le jeu.</li>
+          <li>Tirer une boule d'un sac → couleur inconnue, mais on connaît le contenu.</li>
+        </ul>
+        <p style="margin-top:10px;">Les résultats possibles sont appelés les <strong>issues</strong> de l'expérience. Un <strong>événement</strong> est un ensemble d'une ou plusieurs issues.</p>
+      </div>
+
+      <div class="card cex">
+        <p style="margin-bottom:12px;"><strong>Exemple :</strong> Léo écrit les 13 lettres du mot <strong>MATHÉMATIQUES</strong> sur 13 cartes identiques, puis Théo en tire une au hasard.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin:14px 0;justify-content:center;">
+          <!-- M A T H E M A T I Q U E S -->
+          <span style="background:var(--violet-d);border:1px solid var(--violet-b);border-radius:6px;padding:7px 10px;font-family:'DM Mono';font-size:16px;font-weight:700;color:var(--violet);">M</span>
+          <span style="background:var(--teal-d);border:1px solid var(--teal-b);border-radius:6px;padding:7px 10px;font-family:'DM Mono';font-size:16px;font-weight:700;color:var(--teal);">A</span>
+          <span style="background:var(--amber-d);border:1px solid var(--amber-b);border-radius:6px;padding:7px 10px;font-family:'DM Mono';font-size:16px;font-weight:700;color:var(--amber);">T</span>
+          <span style="background:var(--sky-d);border:1px solid var(--sky-b);border-radius:6px;padding:7px 10px;font-family:'DM Mono';font-size:16px;font-weight:700;color:var(--sky);">H</span>
+          <span style="background:var(--teal-d);border:1px solid var(--teal-b);border-radius:6px;padding:7px 10px;font-family:'DM Mono';font-size:16px;font-weight:700;color:var(--teal);">E</span>
+          <span style="background:var(--violet-d);border:1px solid var(--violet-b);border-radius:6px;padding:7px 10px;font-family:'DM Mono';font-size:16px;font-weight:700;color:var(--violet);">M</span>
+          <span style="background:var(--teal-d);border:1px solid var(--teal-b);border-radius:6px;padding:7px 10px;font-family:'DM Mono';font-size:16px;font-weight:700;color:var(--teal);">A</span>
+          <span style="background:var(--amber-d);border:1px solid var(--amber-b);border-radius:6px;padding:7px 10px;font-family:'DM Mono';font-size:16px;font-weight:700;color:var(--amber);">T</span>
+          <span style="background:var(--sky-d);border:1px solid var(--sky-b);border-radius:6px;padding:7px 10px;font-family:'DM Mono';font-size:16px;font-weight:700;color:var(--sky);">I</span>
+          <span style="background:var(--sky-d);border:1px solid var(--sky-b);border-radius:6px;padding:7px 10px;font-family:'DM Mono';font-size:16px;font-weight:700;color:var(--sky);">Q</span>
+          <span style="background:var(--sky-d);border:1px solid var(--sky-b);border-radius:6px;padding:7px 10px;font-family:'DM Mono';font-size:16px;font-weight:700;color:var(--sky);">U</span>
+          <span style="background:var(--teal-d);border:1px solid var(--teal-b);border-radius:6px;padding:7px 10px;font-family:'DM Mono';font-size:16px;font-weight:700;color:var(--teal);">E</span>
+          <span style="background:var(--sky-d);border:1px solid var(--sky-b);border-radius:6px;padding:7px 10px;font-family:'DM Mono';font-size:16px;font-weight:700;color:var(--sky);">S</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+          <div class="steps" style="margin:0;">
+            <div class="sr"><div class="slbl">Issues</div><div class="seq">13 cartes = 13 issues</div></div>
+            <div class="sr"><div class="slbl">Lettres ×2</div><div class="seq"><span class="h">M, A, T, E</span></div></div>
+            <div class="sr"><div class="slbl">Voyelles</div><div class="seq">2A, 2E, I, U = <span class="ok">6</span></div></div>
+          </div>
+          <div class="steps" style="margin:0;">
+            <div class="sr"><div class="slbl">Consonnes</div><div class="seq">2M, 2T, H, Q, S = <span class="ok">7</span></div></div>
+            <div class="sr"><div class="slbl">Prénom Théo</div><div class="seq">2T, H, 2E = <span class="h">5 cartes</span></div></div>
+            <div class="sr"><div class="slbl">+ d'une sur 2 ?</div><div class="seq"><span class="ok">5 &lt; 6,5</span> → <span style="color:var(--rose);">Non !</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card chist">
+        <p>Le hasard fascine les mathématiciens depuis des siècles. Au XVIIᵉ siècle, Blaise Pascal et Pierre de Fermat ont posé les bases du calcul des probabilités en cherchant à résoudre des problèmes de jeux de dés. Ces travaux ont donné naissance à une branche entière des mathématiques !</p>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ══════════════════════════════════════════════
+         S5 : PROBABILITÉS
+    ══════════════════════════════════════════════ -->
+    <div class="section" id="s5">
+      <div class="sec-hdr">
+        <div class="sec-n">05</div>
+        <div>
+          <div class="sec-title">Calcul de probabilités</div>
+          <div class="sec-sub">Définition, formule, équiprobabilité</div>
+        </div>
+      </div>
+
+      <div class="card cdef">
+        <p>La <strong>probabilité</strong> d'un événement mesure sa <strong>chance de se réaliser</strong>. Pour une expérience où toutes les issues sont <strong>également possibles</strong> (équiprobabilité) :</p>
+        <div style="text-align:center;margin:14px 0;font-family:'DM Mono';font-size:15px;">
+          <span style="color:var(--violet);">P(événement) =</span>
+          <span style="display:inline-flex;flex-direction:column;align-items:center;margin:0 8px;vertical-align:middle;">
+            <span style="border-bottom:1.5px solid var(--violet);padding-bottom:2px;color:var(--teal);">nombre d'issues favorables</span>
+            <span style="padding-top:2px;color:var(--sky);">nombre total d'issues</span>
+          </span>
+        </div>
+        <p style="margin-top:8px;font-family:'DM Mono';font-size:12px;color:var(--muted);">Une probabilité est toujours comprise entre 0 et 1 (ou entre 0 % et 100 %).</p>
+        <div style="display:flex;gap:14px;margin-top:12px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:140px;text-align:center;padding:10px;background:var(--s1);border-radius:8px;border:1px solid var(--border);">
+            <div style="font-family:'DM Mono';font-size:20px;color:var(--rose);font-weight:700;">0</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">Événement<br>impossible</div>
+          </div>
+          <div style="flex:2;min-width:140px;text-align:center;padding:10px;background:var(--s1);border-radius:8px;border:1px solid var(--border);">
+            <div style="font-family:'DM Mono';font-size:20px;color:var(--violet);font-weight:700;">0 &lt; p &lt; 1</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">Événement possible<br>(plus ou moins probable)</div>
+          </div>
+          <div style="flex:1;min-width:140px;text-align:center;padding:10px;background:var(--s1);border-radius:8px;border:1px solid var(--border);">
+            <div style="font-family:'DM Mono';font-size:20px;color:var(--teal);font-weight:700;">1</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">Événement<br>certain</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card cex">
+        <p style="margin-bottom:14px;"><strong>Trois situations types :</strong></p>
+
+        <!-- a) dé -->
+        <p style="font-size:12px;font-weight:700;color:var(--sky);margin-bottom:6px;font-family:'DM Mono';">a) Dé à 6 faces — obtenir le 2</p>
+        <div class="steps" style="margin-bottom:14px;">
+          <div class="sr"><div class="slbl">Issues favora.</div><div class="seq"><span class="h">1</span> (uniquement le « 2 »)</div></div>
+          <div class="sr"><div class="slbl">Total issues</div><div class="seq">6 faces</div></div>
+          <div class="sr"><div class="slbl">Probabilité</div><div class="seq"><span class="ok">P = 1/6 ≈ 0,167 ≈ 16,7 %</span></div></div>
+        </div>
+        <div class="prob-bar"><div class="prob-fill" style="width:16.7%;background:var(--sky);">1/6</div></div>
+
+        <!-- b) boules -->
+        <p style="font-size:12px;font-weight:700;color:var(--teal);margin:14px 0 6px;font-family:'DM Mono';">b) Urne avec 3 boules vertes et 4 boules jaunes — tirer une boule verte</p>
+        <div class="balls-row">
+          <div class="ball ball-g">V</div>
+          <div class="ball ball-g">V</div>
+          <div class="ball ball-g">V</div>
+          <div class="ball ball-y">J</div>
+          <div class="ball ball-y">J</div>
+          <div class="ball ball-y">J</div>
+          <div class="ball ball-y">J</div>
+        </div>
+        <div class="steps" style="margin-bottom:10px;">
+          <div class="sr"><div class="slbl">Issues favora.</div><div class="seq"><span class="h">3</span> boules vertes</div></div>
+          <div class="sr"><div class="slbl">Total issues</div><div class="seq">3 + 4 = 7 boules</div></div>
+          <div class="sr"><div class="slbl">Probabilité</div><div class="seq"><span class="ok">P = 3/7 ≈ 0,429 ≈ 42,9 %</span></div></div>
+        </div>
+        <div class="prob-bar"><div class="prob-fill" style="width:42.9%;background:var(--teal);">3/7</div></div>
+
+        <!-- c) roue -->
+        <p style="font-size:12px;font-weight:700;color:var(--amber);margin:14px 0 6px;font-family:'DM Mono';">c) Roue à 14 secteurs égaux, dont 2 jaunes — tomber sur jaune</p>
+        <div class="steps" style="margin-bottom:10px;">
+          <div class="sr"><div class="slbl">Issues favora.</div><div class="seq"><span class="h">2</span> secteurs jaunes</div></div>
+          <div class="sr"><div class="slbl">Total issues</div><div class="seq">14 secteurs</div></div>
+          <div class="sr"><div class="slbl">Probabilité</div><div class="seq"><span class="ok">P = 2/14 = 1/7 ≈ 14,3 %</span></div></div>
+        </div>
+        <div class="prob-bar"><div class="prob-fill" style="width:14.3%;background:var(--amber);">1/7</div></div>
+      </div>
+
+      <div class="card cwarn">
+        <p><strong>Condition importante :</strong> la formule P = (issues favorables) / (issues totales) n'est valable que si toutes les issues sont <strong>également probables</strong> (équiprobabilité). Un dé truqué ou un sac avec des boules de tailles différentes ne vérifient pas cette condition !</p>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ══════════════════════════════════════════════
+         S6 : EXERCICES
+    ══════════════════════════════════════════════ -->
+    <div class="section" id="s6">
+      <div class="sec-hdr">
+        <div class="sec-n">06</div>
+        <div>
+          <div class="sec-title">Exercices</div>
+          <div class="sec-sub">Mettre en pratique les notions du cours</div>
+        </div>
+      </div>
+
+      <!-- EX 1 -->
+      <div class="exblk">
+        <div class="exhdr">
+          <div class="extitle">Exercice 1 — Effectifs et fréquences</div>
+          <div class="badge beasy">Facile</div>
+        </div>
+        <div class="exbody">
+          <p style="margin-bottom:12px;">Le tableau ci-dessous présente le nombre de spectateurs dans une salle de cinéma de 300 places, chaque jour de la semaine.</p>
+          <div style="overflow-x:auto;margin-bottom:12px;">
+            <table class="stat-table">
+              <thead><tr><th>Jour</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th><th>Samedi</th><th>Dimanche</th><th>Total</th></tr></thead>
+              <tbody>
+                <tr><td>Effectif</td><td>120</td><td>150</td><td>270</td><td>240</td><td>300</td><td>300</td><td>280</td><td class="hi3">?</td></tr>
+                <tr><td>Fréquence (%)</td><td class="hi">?</td><td class="hi">?</td><td class="hi">?</td><td class="hi">?</td><td class="hi">?</td><td class="hi">?</td><td class="hi">?</td><td>100 %</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="exol">
+            <li><span class="exnum">a</span><span>Calcule l'effectif total.</span></li>
+            <li><span class="exnum">b</span><span>Complète la ligne des fréquences en % (arrondir à 0,1 % près).</span></li>
+            <li><span class="exnum">c</span><span>Quel jour la salle est-elle la plus remplie ? Quel est le taux de remplissage ce jour-là ?</span></li>
+          </ul>
+          <button class="corrBtn" onclick="tgl('c1')">▶ Voir la correction</button>
+          <div class="corrPanel" id="c1">
+            <div class="cl2"><span class="cn2">a) Total</span><span class="ce">120+150+270+240+300+300+280 = <strong style="color:var(--teal);">1 660</strong></span></div>
+            <div class="cl2"><span class="cn2">b) Fréquences</span><span class="ce">Lundi : 120÷1660×100 ≈ 7,2 % | Mardi : 9,0 % | Mercredi : 16,3 % | Jeudi : 14,5 % | Vendredi : 18,1 % | Samedi : 18,1 % | Dimanche : 16,9 %</span></div>
+            <div class="cl2"><span class="cn2">c) Remplissage</span><span class="ce">Vendredi et Samedi : 300/300 = <strong style="color:var(--teal);">100 %</strong> (salle pleine !)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EX 2 -->
+      <div class="exblk">
+        <div class="exhdr">
+          <div class="extitle">Exercice 2 — Calcul de moyennes</div>
+          <div class="badge bmid">Intermédiaire</div>
+        </div>
+        <div class="exbody">
+          <p style="margin-bottom:12px;">Voici les notes d'un élève en mathématiques au premier trimestre :</p>
+          <p class="mono" style="text-align:center;margin:10px 0;color:var(--soft);">14 — 8 — 17 — 11 — 15 — 9 — 13</p>
+          <p style="margin-top:10px;margin-bottom:6px;">Le tableau suivant présente les résultats d'un questionnaire sur le nombre de frères et sœurs dans une classe de 27 élèves :</p>
+          <div style="overflow-x:auto;margin-bottom:12px;">
+            <table class="stat-table">
+              <thead><tr><th>Nb frères/sœurs</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+              <tbody>
+                <tr><td>Effectif</td><td>5</td><td>10</td><td>8</td><td>3</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="exol">
+            <li><span class="exnum">a</span><span>Calcule la moyenne simple des notes de mathématiques.</span></li>
+            <li><span class="exnum">b</span><span>Calcule la moyenne pondérée du nombre de frères et sœurs.</span></li>
+            <li><span class="exnum">c</span><span>Interprète le résultat de b) en une phrase.</span></li>
+          </ul>
+          <button class="corrBtn" onclick="tgl('c2')">▶ Voir la correction</button>
+          <div class="corrPanel" id="c2">
+            <div class="cl2"><span class="cn2">a) Moyenne notes</span><span class="ce">(14+8+17+11+15+9+13) ÷ 7 = 87 ÷ 7 ≈ <strong style="color:var(--teal);">12,4</strong></span></div>
+            <div class="cl2"><span class="cn2">b) Somme pond.</span><span class="ce">0×5 + 1×10 + 2×8 + 3×3 + 4×1 = 0+10+16+9+4 = <strong style="color:var(--violet);">39</strong></span></div>
+            <div class="cl2"><span class="cn2">b) Total effectifs</span><span class="ce">5+10+8+3+1 = 27</span></div>
+            <div class="cl2"><span class="cn2">b) Moyenne</span><span class="ce">39 ÷ 27 ≈ <strong style="color:var(--teal);">1,44</strong></span></div>
+            <div class="cl2"><span class="cn2">c) Interprétation</span><span class="ce">En moyenne, chaque élève de la classe a environ 1,44 frère ou sœur.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EX 3 -->
+      <div class="exblk">
+        <div class="exhdr">
+          <div class="extitle">Exercice 3 — Probabilités</div>
+          <div class="badge bmid">Intermédiaire</div>
+        </div>
+        <div class="exbody">
+          <p style="margin-bottom:12px;">Un sac contient des boules indiscernables : <strong style="color:var(--teal);">5 boules vertes</strong>, <strong style="color:var(--rose);">3 boules rouges</strong> et <strong style="color:var(--sky);">2 boules bleues</strong>. On tire une boule au hasard.</p>
+          <div class="balls-row" style="margin-bottom:14px;">
+            <div class="ball ball-g">V</div><div class="ball ball-g">V</div><div class="ball ball-g">V</div><div class="ball ball-g">V</div><div class="ball ball-g">V</div>
+            <div class="ball ball-r">R</div><div class="ball ball-r">R</div><div class="ball ball-r">R</div>
+            <div class="ball ball-b">B</div><div class="ball ball-b">B</div>
+          </div>
+          <ul class="exol">
+            <li><span class="exnum">a</span><span>Combien y a-t-il d'issues possibles au total ?</span></li>
+            <li><span class="exnum">b</span><span>Quelle est la probabilité de tirer une boule verte ?</span></li>
+            <li><span class="exnum">c</span><span>Quelle est la probabilité de tirer une boule rouge ?</span></li>
+            <li><span class="exnum">d</span><span>Quelle est la probabilité de NE PAS tirer une boule bleue ?</span></li>
+          </ul>
+          <button class="corrBtn" onclick="tgl('c3')">▶ Voir la correction</button>
+          <div class="corrPanel" id="c3">
+            <div class="cl2"><span class="cn2">a) Total</span><span class="ce">5 + 3 + 2 = <strong style="color:var(--teal);">10 issues</strong></span></div>
+            <div class="cl2"><span class="cn2">b) P(verte)</span><span class="ce">5/10 = <strong style="color:var(--teal);">1/2 = 50 %</strong></span></div>
+            <div class="cl2"><span class="cn2">c) P(rouge)</span><span class="ce">3/10 = <strong style="color:var(--rose);">30 %</strong></span></div>
+            <div class="cl2"><span class="cn2">d) P(non bleue)</span><span class="ce">Issues non bleues = 5+3 = 8 → 8/10 = <strong style="color:var(--violet);">4/5 = 80 %</strong></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EX 4 -->
+      <div class="exblk">
+        <div class="exhdr">
+          <div class="extitle">Exercice 4 — Diagramme circulaire</div>
+          <div class="badge bhard">Difficile</div>
+        </div>
+        <div class="exbody">
+          <p style="margin-bottom:12px;">Une classe de 30 élèves a indiqué son sport préféré. Voici les résultats :</p>
+          <div style="overflow-x:auto;margin-bottom:12px;">
+            <table class="stat-table">
+              <thead><tr><th>Sport</th><th>Football</th><th>Natation</th><th>Tennis</th><th>Autre</th><th>Total</th></tr></thead>
+              <tbody>
+                <tr><td>Effectif</td><td>12</td><td>9</td><td>6</td><td>3</td><td class="hi3">30</td></tr>
+                <tr><td>Fréquence (%)</td><td class="hi">?</td><td class="hi">?</td><td class="hi">?</td><td class="hi">?</td><td>100 %</td></tr>
+                <tr><td>Angle (°)</td><td class="hi2">?</td><td class="hi2">?</td><td class="hi2">?</td><td class="hi2">?</td><td>360°</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="exol">
+            <li><span class="exnum">a</span><span>Calcule la fréquence de chaque sport (en %).</span></li>
+            <li><span class="exnum">b</span><span>Calcule l'angle de chaque secteur (arrondi au degré).</span></li>
+            <li><span class="exnum">c</span><span>Vérifie que la somme des angles est bien égale à 360°.</span></li>
+          </ul>
+          <button class="corrBtn" onclick="tgl('c4')">▶ Voir la correction</button>
+          <div class="corrPanel" id="c4">
+            <div class="cl2"><span class="cn2">Coeff. prop.</span><span class="ce">360 ÷ 30 = <strong style="color:var(--amber);">12</strong></span></div>
+            <div class="cl2"><span class="cn2">Football</span><span class="ce">Fréq. : 12/30×100 = 40 % — Angle : 12×12 = <strong style="color:var(--teal);">144°</strong></span></div>
+            <div class="cl2"><span class="cn2">Natation</span><span class="ce">Fréq. : 9/30×100 = 30 % — Angle : 9×12 = <strong style="color:var(--violet);">108°</strong></span></div>
+            <div class="cl2"><span class="cn2">Tennis</span><span class="ce">Fréq. : 6/30×100 = 20 % — Angle : 6×12 = <strong style="color:var(--sky);">72°</strong></span></div>
+            <div class="cl2"><span class="cn2">Autre</span><span class="ce">Fréq. : 3/30×100 = 10 % — Angle : 3×12 = <strong style="color:var(--amber);">36°</strong></span></div>
+            <div class="cl2"><span class="cn2">Vérification</span><span class="ce">144 + 108 + 72 + 36 = <strong style="color:var(--teal);">360° ✓</strong></span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ══════════════════════════════════════════════
+         S7 : ENTRAÎNEMENT ALÉATOIRE
+    ══════════════════════════════════════════════ -->
+    <div class="section" id="s7">
+      <div class="sec-hdr">
+        <div class="sec-n">07</div>
+        <div>
+          <div class="sec-title">Entraînement rapide</div>
+          <div class="sec-sub">Questions aléatoires pour s'exercer</div>
+        </div>
+      </div>
+      <div class="rand-box">
+        <div class="rand-display" id="randDisplay">Clique sur "Nouvelle question" pour commencer !</div>
+        <div class="rand-btns">
+          <button class="rand-btn" onclick="newRand()">🎲 Nouvelle question</button>
+          <button class="rand-btn" onclick="showRandCorr()">✓ Voir la réponse</button>
+        </div>
+        <div class="rand-corr" id="randCorr"></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ══════════════════════════════════════════════
+         S8 : QUIZ FINAL
+    ══════════════════════════════════════════════ -->
+    <div class="section" id="s8">
+      <div class="sec-hdr">
+        <div class="sec-n">08</div>
+        <div>
+          <div class="sec-title">Quiz final</div>
+          <div class="sec-sub">10 questions pour valider le chapitre</div>
+        </div>
+      </div>
+      <div id="qcontainer"></div>
+      <button class="qsubmit" onclick="submitQ()" id="qsubmit">✦ Soumettre mes réponses</button>
+      <button class="qsubmit" onclick="restartQ()" style="background:var(--s2);color:var(--txt);margin-left:8px;">↺ Recommencer</button>
+      <div class="qresult" id="qresult">
+        <div class="rscore" id="rscore"></div>
+        <div class="rbar"><div class="rbarfill" id="rbarfill" style="width:0%"></div></div>
+        <div class="rmsg" id="rmsg"></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ══════════════════════════════════════════════
+         S9 : SYNTHÈSE
+    ══════════════════════════════════════════════ -->
+    <div class="section" id="s9">
+      <div class="sec-hdr">
+        <div class="sec-n">09</div>
+        <div>
+          <div class="sec-title">Synthèse du chapitre</div>
+          <div class="sec-sub">Toutes les formules et définitions clés</div>
+        </div>
+      </div>
+      <div class="fbox">
+        <div class="fcard">
+          <div class="fcard-title">Fréquence</div>
+          <div style="font-size:12px;color:var(--soft);margin:6px 0;">Part d'une valeur dans la série</div>
+          <div class="fcard-formula">f = (eff. / eff. total) × 100</div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-title">Moyenne simple</div>
+          <div style="font-size:12px;color:var(--soft);margin:6px 0;">Valeurs distinctes</div>
+          <div class="fcard-formula">m = somme / n</div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-title">Moyenne pondérée</div>
+          <div style="font-size:12px;color:var(--soft);margin:6px 0;">Tableau d'effectifs</div>
+          <div class="fcard-formula">m = Σ(vi × ni) / Σni</div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-title">Probabilité</div>
+          <div style="font-size:12px;color:var(--soft);margin:6px 0;">Équiprobabilité</div>
+          <div class="fcard-formula">P = fav. / total</div>
+          <div class="fcard-formula2">0 ≤ P ≤ 1</div>
+        </div>
+      </div>
+      <div class="card ctip">
+        <p><strong>Les 5 réflexes à avoir :</strong></p>
+        <ul class="cl" style="margin-top:8px;">
+          <li><span class="cn">1</span><span>Calculer d'abord l'<strong>effectif total</strong> avant toute fréquence.</span></li>
+          <li><span class="cn">2</span><span>Vérifier que la <strong>somme des fréquences = 100 %</strong>.</span></li>
+          <li><span class="cn">3</span><span>En probabilités, <strong>lister toutes les issues</strong> et compter soigneusement.</span></li>
+          <li><span class="cn">4</span><span>Vérifier que la <strong>somme des angles = 360°</strong> dans un diagramme circulaire.</span></li>
+          <li><span class="cn">5</span><span>Une probabilité est <strong>toujours entre 0 et 1</strong>. Si tu trouves autre chose, relis ton calcul.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ══════════════════════════════════════════════
+         FEEDBACK
+    ══════════════════════════════════════════════ -->
+    <div class="section" id="sfeedback">
+      <div class="sec-hdr">
+        <div class="sec-n">★</div>
+        <div>
+          <div class="sec-title">Votre avis</div>
+          <div class="sec-sub">Aidez à améliorer ce cours</div>
+        </div>
+      </div>
+      <p style="margin-bottom:12px;">Ce cours vous a-t-il aidé ? Donnez une note et laissez un commentaire :</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <span class="note-chip" onclick="selectNote(1,this)">1 ★</span>
+        <span class="note-chip" onclick="selectNote(2,this)">2 ★★</span>
+        <span class="note-chip" onclick="selectNote(3,this)">3 ★★★</span>
+        <span class="note-chip" onclick="selectNote(4,this)">4 ★★★★</span>
+        <span class="note-chip" onclick="selectNote(5,this)">5 ★★★★★</span>
+      </div>
+      <textarea class="fb-textarea" id="fbMessage" rows="4" placeholder="Vos remarques, suggestions ou questions…"></textarea>
+      <div id="feedbackOk" style="display:none;color:var(--teal);font-size:13px;margin-top:8px;">✓ Merci pour votre retour !</div>
+      <div id="feedbackErr" style="display:none;color:var(--rose);font-size:13px;margin-top:8px;">Une erreur est survenue. Merci de réessayer.</div>
+      <br>
+      <button class="fb-submit" onclick="sendFeedback()">📧 Envoyer l'avis</button>
+    </div>
+
+  </div><!-- .content -->
+</div><!-- .main -->
+
+<script>
+// ─── TOGGLE CORRECTION ───
+function tgl(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('on');
+  const btn = el.previousElementSibling;
+  btn.textContent = el.classList.contains('on') ? '▼ Masquer la correction' : '▶ Voir la correction';
+}
+
+// ─── ENTRAÎNEMENT ALÉATOIRE ───
+let rType = null, rA = null, rB = null, rAns = null;
+
+const randQ = [
+  // fréquence
+  () => {
+    rA = Math.floor(Math.random()*10)+1;
+    rB = rA + Math.floor(Math.random()*15)+5;
+    rAns = Math.round(rA/rB*1000)/10;
+    rType = 'freq';
+    return `Effectif : ${rA} — Effectif total : ${rB}\nCalcule la fréquence en %.`;
+  },
+  // moyenne simple
+  () => {
+    const vals = Array.from({length:5}, () => Math.floor(Math.random()*15)+1);
+    rAns = Math.round(vals.reduce((a,b)=>a+b,0)/vals.length*10)/10;
+    rType = 'moy';
+    rA = vals;
+    return `Calcule la moyenne de : ${vals.join(' — ')}`;
+  },
+  // probabilité dé
+  () => {
+    const face = Math.floor(Math.random()*6)+1;
+    rAns = '1/6';
+    rType = 'de';
+    rA = face;
+    return `On lance un dé à 6 faces.\nQuelle est la probabilité d'obtenir le ${face} ?`;
+  },
+  // probabilité boules
+  () => {
+    const verte = Math.floor(Math.random()*5)+1;
+    const rouge = Math.floor(Math.random()*4)+1;
+    const total = verte + rouge;
+    rA = verte; rB = total;
+    const g = gcd(verte, total);
+    rAns = `${verte/g}/${total/g}`;
+    rType = 'boule';
+    return `Sac : ${verte} boules vertes et ${rouge} boules rouges.\nP(boule verte) = ?`;
+  },
+  // angle camembert
+  () => {
+    const eff = Math.floor(Math.random()*8)+2;
+    const tot = eff + Math.floor(Math.random()*10)+5;
+    rA = eff; rB = tot;
+    rAns = Math.round(eff/tot*360);
+    rType = 'angle';
+    return `Effectif : ${eff} — Total : ${tot}\nAngle du secteur dans un diagramme circulaire (en °) ?`;
+  },
+];
+
+function gcd(a,b){return b===0?a:gcd(b,a%b);}
+
+function newRand() {
+  const fn = randQ[Math.floor(Math.random()*randQ.length)];
+  const q = fn();
+  document.getElementById('randDisplay').textContent = q;
+  document.getElementById('randCorr').classList.remove('on');
+  document.getElementById('randCorr').innerHTML = '';
+}
+
+function showRandCorr() {
+  if (!rType) { newRand(); return; }
+  const el = document.getElementById('randCorr');
+  let html = '';
+  if (rType === 'freq') {
+    html = `<div class="cl2"><span class="cn2">Calcul</span><span class="ce">${rA} ÷ ${rB} × 100</span></div>
+            <div class="cl2"><span class="cn2">Réponse</span><span class="ce" style="color:var(--teal);font-weight:700;">${rAns} %</span></div>`;
+  } else if (rType === 'moy') {
+    html = `<div class="cl2"><span class="cn2">Somme</span><span class="ce">${rA.join('+')} = ${rA.reduce((a,b)=>a+b,0)}</span></div>
+            <div class="cl2"><span class="cn2">Nb valeurs</span><span class="ce">${rA.length}</span></div>
+            <div class="cl2"><span class="cn2">Moyenne</span><span class="ce" style="color:var(--teal);font-weight:700;">${rAns}</span></div>`;
+  } else if (rType === 'de') {
+    html = `<div class="cl2"><span class="cn2">Issues fav.</span><span class="ce">1 (le « ${rA} »)</span></div>
+            <div class="cl2"><span class="cn2">Total issues</span><span class="ce">6</span></div>
+            <div class="cl2"><span class="cn2">Probabilité</span><span class="ce" style="color:var(--teal);font-weight:700;">1/6 ≈ 16,7 %</span></div>`;
+  } else if (rType === 'boule') {
+    html = `<div class="cl2"><span class="cn2">Issues fav.</span><span class="ce">${rA} boules vertes</span></div>
+            <div class="cl2"><span class="cn2">Total issues</span><span class="ce">${rB}</span></div>
+            <div class="cl2"><span class="cn2">Probabilité</span><span class="ce" style="color:var(--teal);font-weight:700;">${rAns} ≈ ${Math.round(rA/rB*1000)/10} %</span></div>`;
+  } else if (rType === 'angle') {
+    html = `<div class="cl2"><span class="cn2">Calcul</span><span class="ce">${rA} ÷ ${rB} × 360</span></div>
+            <div class="cl2"><span class="cn2">Angle</span><span class="ce" style="color:var(--teal);font-weight:700;">${rAns}°</span></div>`;
+  }
+  el.innerHTML = html;
+  el.classList.add('on');
+}
+
+// ─── QUIZ FINAL ───
+const QD = [
+  {q:'Un tableau a 8 élèves dans une catégorie sur 40 au total. Quelle est la fréquence ?', opts:['15 %','20 %','25 %','32 %'], ans:1},
+  {q:'La somme des effectifs d\'un tableau de fréquences doit être égale à…', opts:['100 %','1','360°','Indéterminé'], ans:0},
+  {q:'Moyenne simple de : 10 — 14 — 8 — 12 — 16', opts:['10','11','12','13'], ans:2},
+  {q:'Dans un tableau : valeur 3 avec effectif 5. Sa contribution à la somme pondérée est…', opts:['3','5','8','15'], ans:3},
+  {q:'Lancer un dé à 6 faces : P(nombre pair) = ?', opts:['1/6','1/3','1/2','2/3'], ans:2},
+  {q:'Un sac contient 2 rouges, 3 bleues, 5 vertes. P(non verte) = ?', opts:['1/2','5/10','2/5','1/5'], ans:0},
+  {q:'Une expérience aléatoire est…', opts:['Toujours prévisible','Jamais possible','D\'issue non prévisible','Toujours la même issue'], ans:2},
+  {q:'Dans un diagramme circulaire, un groupe représente 25 % du total. Son angle est…', opts:['25°','90°','45°','180°'], ans:1},
+  {q:'La somme des angles d\'un diagramme circulaire vaut toujours…', opts:['180°','270°','360°','400°'], ans:2},
+  {q:'P(événement impossible) = ?', opts:['0,5','1','0','Indéfini'], ans:2},
+];
+
+let UA = new Array(QD.length).fill(null), done = false;
+
+function buildQ() {
+  const c = document.getElementById('qcontainer');
+  c.innerHTML=''; UA=new Array(QD.length).fill(null); done=false;
+  document.getElementById('qresult').classList.remove('on');
+  document.getElementById('qsubmit').disabled=false;
+  QD.forEach((item,qi)=>{
+    const d=document.createElement('div');
+    d.className='qblk';
+    d.innerHTML='<div class="qtext">Q'+(qi+1)+'. <span class="qeq">'+item.q+'</span></div>';
+    const opts=document.createElement('div');
+    opts.className='qopts';
+    item.opts.forEach((o,oi)=>{
+      const b=document.createElement('button');
+      b.className='qopt'; b.textContent=o;
+      b.onclick=()=>{
+        if(done)return;
+        UA[qi]=oi;
+        opts.querySelectorAll('.qopt').forEach(x=>x.classList.remove('sel'));
+        b.classList.add('sel');
+      };
+      opts.appendChild(b);
+    });
+    d.appendChild(opts); c.appendChild(d);
+  });
+}
+
+function submitQ() {
+  if(done)return; done=true; let score=0;
+  QD.forEach((item,qi)=>{
+    const opts=document.querySelectorAll('#qcontainer .qblk')[qi].querySelectorAll('.qopt');
+    opts.forEach((b,oi)=>{
+      b.disabled=true;
+      if(oi===item.ans) b.classList.add('good');
+      else if(oi===UA[qi]) b.classList.add('bad');
+    });
+    if(UA[qi]===item.ans) score++;
+  });
+  const pct=Math.round(score/QD.length*100);
+  document.getElementById('rscore').textContent=score+' / '+QD.length;
+  document.getElementById('rscore').style.color=pct>=70?'var(--teal)':pct>=50?'var(--amber)':'var(--rose)';
+  document.getElementById('rbarfill').style.width=pct+'%';
+  document.getElementById('rbarfill').style.background=pct>=70?'var(--teal)':pct>=50?'var(--amber)':'var(--rose)';
+  document.getElementById('rmsg').textContent=
+    pct===100?'Parfait ! Stats et probas n\'ont plus de secrets pour toi !' :
+    pct>=80?'Très bien ! Quelques notions à revoir.' :
+    pct>=60?'Pas mal — relis bien les formules de probabilité et de moyenne.' :
+    pct>=40?'Retravailler le cours, surtout les effectifs, fréquences et probabilités.' :
+    'Relis le cours depuis le début, étape par étape. Tu vas y arriver !';
+  const re=document.getElementById('qresult');
+  re.style.background=pct>=70?'var(--teal-d)':pct>=50?'var(--amber-d)':'var(--rose-d)';
+  re.style.border='1px solid '+(pct>=70?'var(--teal-b)':pct>=50?'var(--amber-b)':'var(--rose-b)');
+  re.classList.add('on');
+  document.getElementById('qsubmit').disabled=true;
+}
+
+function restartQ(){buildQ();}
+buildQ();
+
+// ─── THEME TOGGLE ───
+let isLight = false;
+function toggleTheme() {
+  isLight = !isLight;
+  document.body.classList.toggle('light', isLight);
+  document.getElementById('themeLabel').textContent = isLight ? '🌙 Mode nuit' : '☀️ Mode jour';
+  document.getElementById('toggleTrack').classList.toggle('on', isLight);
+  localStorage.setItem('theme','proba_'+( isLight?'light':'dark'));
+}
+(function(){
+  const saved = localStorage.getItem('theme');
+  if (saved === 'proba_light') {
+    isLight=true; document.body.classList.add('light');
+    document.getElementById('themeLabel').textContent='🌙 Mode nuit';
+    document.getElementById('toggleTrack').classList.add('on');
+  }
+})();
+
+// ─── FEEDBACK ───
+let selectedNote = null;
+function selectNote(n, el) {
+  selectedNote = n;
+  document.querySelectorAll('.note-chip').forEach(c => {
+    c.style.borderColor='var(--border)'; c.style.color='var(--soft)'; c.style.background='var(--s2)';
+  });
+  el.style.borderColor='var(--amber-b)'; el.style.color='var(--amber)'; el.style.background='var(--amber-d)';
+}
+function sendFeedback() {
+  const msg = document.getElementById('fbMessage').value.trim();
+  const note = selectedNote ? selectedNote+'/5' : 'Non renseignée';
+  const btn = document.querySelector('.fb-submit');
+  btn.disabled=true; btn.textContent='⏳ Envoi en cours…';
+  fetch('https://formspree.io/f/mojyzprj', {
+    method:'POST',
+    headers:{'Accept':'application/json','Content-Type':'application/json'},
+    body:JSON.stringify({subject:'Avis cours Stats & Probas – 5ème', note:note, message:msg||'(Aucun commentaire)'})
+  }).then(res=>{
+    if(res.ok){
+      document.getElementById('feedbackOk').style.display='block';
+      document.getElementById('feedbackErr').style.display='none';
+      document.getElementById('fbMessage').value='';
+      btn.textContent='✅ Envoyé !';
+    } else { throw new Error(); }
+  }).catch(()=>{
+    document.getElementById('feedbackErr').style.display='block';
+    document.getElementById('feedbackOk').style.display='none';
+    btn.disabled=false; btn.textContent='📧 Envoyer l\'avis';
+  });
+}
+</script>
+</body>
+</html>
